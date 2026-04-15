@@ -1,0 +1,24 @@
+@model object
+@{
+    var entity = (ViewData["Entity"]?.ToString() ?? "Record").Trim();
+    ViewData["Title"] = $"Delete {entity}";
+    var properties = Model.GetType().GetProperties();
+    var id = Model.GetType().GetProperty("Id")?.GetValue(Model);
+}
+
+<h1>@ViewData["Title"]</h1>
+<h4 class="text-danger">Are you sure you want to delete this @entity?</h4>
+
+<dl class="row">
+    @foreach (var property in properties)
+    {
+        <dt class="col-sm-3">@property.Name</dt>
+        <dd class="col-sm-9">@property.GetValue(Model)</dd>
+    }
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

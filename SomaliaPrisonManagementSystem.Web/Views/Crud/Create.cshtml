@@ -1,0 +1,25 @@
+@model object
+@{
+    var entity = (ViewData["Entity"]?.ToString() ?? "Record").Trim();
+    ViewData["Title"] = $"Create {entity}";
+    var properties = Model.GetType().GetProperties().Where(p => p.Name != "Id").ToList();
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @foreach (var property in properties)
+    {
+        <div class="mb-3">
+            <label class="form-label">@property.Name</label>
+            <input name="@property.Name" class="form-control" value="@property.GetValue(Model)" />
+        </div>
+    }
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

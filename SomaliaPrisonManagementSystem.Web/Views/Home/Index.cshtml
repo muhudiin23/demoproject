@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="py-4">
+    <h1 class="display-5">Somalia Prison Management System</h1>
+    <p class="lead">Starter dashboard for managing prisoners, cells, staff, cases, and visits.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4"><a class="btn btn-outline-primary w-100" asp-controller="Prisoners" asp-action="Index">Manage Prisoners</a></div>
+    <div class="col-md-4"><a class="btn btn-outline-primary w-100" asp-controller="Cells" asp-action="Index">Manage Cells</a></div>
+    <div class="col-md-4"><a class="btn btn-outline-primary w-100" asp-controller="Staff" asp-action="Index">Manage Staff</a></div>
+    <div class="col-md-6"><a class="btn btn-outline-primary w-100" asp-controller="Cases" asp-action="Index">Manage Cases</a></div>
+    <div class="col-md-6"><a class="btn btn-outline-primary w-100" asp-controller="Visits" asp-action="Index">Manage Visits</a></div>
+</div>

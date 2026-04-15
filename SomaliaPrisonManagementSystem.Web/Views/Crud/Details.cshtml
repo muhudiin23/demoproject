@@ -1,0 +1,22 @@
+@model object
+@{
+    var entity = (ViewData["Entity"]?.ToString() ?? "Record").Trim();
+    ViewData["Title"] = $"{entity} Details";
+    var properties = Model.GetType().GetProperties();
+    var id = Model.GetType().GetProperty("Id")?.GetValue(Model);
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<dl class="row">
+    @foreach (var property in properties)
+    {
+        <dt class="col-sm-3">@property.Name</dt>
+        <dd class="col-sm-9">@property.GetValue(Model)</dd>
+    }
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

@@ -1,0 +1,28 @@
+@model object
+@{
+    var entity = (ViewData["Entity"]?.ToString() ?? "Record").Trim();
+    ViewData["Title"] = $"Edit {entity}";
+    var allProperties = Model.GetType().GetProperties().ToList();
+    var idValue = allProperties.FirstOrDefault(p => p.Name == "Id")?.GetValue(Model);
+    var editableProperties = allProperties.Where(p => p.Name != "Id").ToList();
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" name="Id" value="@idValue" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    @foreach (var property in editableProperties)
+    {
+        <div class="mb-3">
+            <label class="form-label">@property.Name</label>
+            <input name="@property.Name" class="form-control" value="@property.GetValue(Model)" />
+        </div>
+    }
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
